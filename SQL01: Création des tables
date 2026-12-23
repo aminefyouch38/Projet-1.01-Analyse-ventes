@@ -1,0 +1,38 @@
+#Création des tables#
+
+
+
+CREATE DATABASE IF NOT EXISTS gestion_ventes; 
+USE gestion_ventes;                                                           1) Création de la base de donnée gestion_ventes
+
+-- 1. Table CLIENTS
+CREATE TABLE clients (
+idClient INT AUTO_INCREMENT PRIMARY KEY,
+nom VARCHAR(50) NOT NULL,
+prenom VARCHAR(50) NOT NULL,
+email VARCHAR(100),
+telephone VARCHAR(20),                                                         2) Création de la table CLIENTS
+ville VARCHAR(50));
+
+-- 2. Table PRODUITS
+CREATE TABLE produits (
+idProduit INT AUTO_INCREMENT PRIMARY KEY,                                      3) Création de la table PRODUITS
+nomProduit VARCHAR(100) NOT NULL,
+prix DECIMAL(10,2) NOT NULL,
+stock INT NOT NULL);
+
+-- 3. Table COMMANDES
+CREATE TABLE commandes (
+idCommande INT AUTO_INCREMENT PRIMARY KEY,
+dateCommande DATE NOT NULL,
+idClient INT NOT NULL,                                                         4) Création de la table commandes
+FOREIGN KEY (idClient) REFERENCES clients(idClient));
+
+-- 4. Table DETAILS_COMMANDES
+CREATE TABLE details_commandes (
+idDetail INT AUTO_INCREMENT PRIMARY KEY,
+idCommande INT NOT NULL,                                                       5) Création de la table DETAILS_COMMANDES 
+idProduit INT NOT NULL,
+quantite INT NOT NULL,
+FOREIGN KEY (idCommande) REFERENCES commandes(idCommande),
+FOREIGN KEY (idProduit) REFERENCES produits(idProduit));
