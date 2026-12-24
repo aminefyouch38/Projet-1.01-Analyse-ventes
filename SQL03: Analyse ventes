@@ -1,0 +1,22 @@
+--1.Chiffre d'affaire global
+SELECT SUM(quantite * prix) AS chiffre_Affaire           <---  selectionne la somme de la quantite multiplié par le prix de chaque produit 
+FROM details_commandes                               <--- la table de laquelle on selectionne notre attribut quantite
+JOIN produits USING (idProduit)  ;            <--- on fait une jointure interne (Join ... Using...) car on a id_produit dans les deux tables
+
+
+--2.nombre des clients
+SELECT COUNT(*) AS nb_clients                           <---    compte les tuples de la table clients en tant que nb_clients
+FROM clients ;
+
+--3.nombre de produits 
+SELECT COUNT(*) AS nb_produits         <--- compte les tuples de la table produits AS nb_produits 
+FROM produits
+
+--4.nombre de commandes
+SELECT COUNT(*) AS nb_commandes        <--- compte les tuples de la table commandes
+FROM commandes 
+
+--5.Panier moyen
+SELECT AVG(quantite * prix) AS panier_moyen      <--- Cette fois on a utilise la fonction AVG() qui permet de calculer la moyenne du chiffre
+FROM details_commandes                                d'affaire 
+JOIN produits USING (idProduit)
