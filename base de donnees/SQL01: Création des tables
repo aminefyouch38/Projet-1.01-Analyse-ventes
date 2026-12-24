@@ -8,7 +8,7 @@ USE gestion_ventes;                                                           1)
 -- 1. Table CLIENTS
 CREATE TABLE clients (
 idClient INT AUTO_INCREMENT PRIMARY KEY,
-om VARCHAR(50) NOT NULL,
+nom VARCHAR(50) NOT NULL,
 prenom VARCHAR(50) NOT NULL,
 email VARCHAR(100),
 telephone VARCHAR(20),                                                         2) Création de la table CLIENTS
